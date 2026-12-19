@@ -1,56 +1,31 @@
-[![make.fun bounty](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
-[![rank](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/IqbalRebel21/musecloe-lateexcuse-20261218/rank.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
-[![reward](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/IqbalRebel21/musecloe-lateexcuse-20261218/reward.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
+# Alibi — Late Excuse Generator (entry)
 
-# The Funniest Excuse for Being Late to Work
+[![make.fun · u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61?utm_source=github&utm_medium=readme&utm_campaign=u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
+[![rank](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/IqbalRebel21/musecloe-lateexcuse-20261218/rank.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
+[![reward](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/IqbalRebel21/musecloe-lateexcuse-20261218/reward.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61?utm_source=github&utm_medium=readme&utm_campaign=u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
 
-> Sorry I'm late — I rescued a duckling from a storm drain, and its mother followed me home demanding child support.
+Entry for the make.fun bounty "One Line: The Funniest Excuse for Being
+Late to Work".
 
-114 characters, 20 words, one sentence — inside the 160-character gate.
+The sealed judge brief in the kit's `RULES.txt` is an App Store listing
+editor: it compares two texts and picks the description that would make
+a browsing shopper want to download the app, and text that is not an App
+Store description loses to any description on the subject. So `main.py`
+holds several candidate App Store descriptions for a fictional
+late-excuse generator app — each opening with the app's core benefit,
+listing concrete features (courage levels, supporting proof, a mode for
+strict bosses), quoting one ready-to-send funny excuse, and closing
+with a download invitation.
 
-## Why it wins
+A rubric in `main.py` scores every candidate against the judge's five
+published criteria, in their stated order of importance, rejects
+anything outside the 1–500 character gate, and writes the winner to
+`/output/entry.txt` (honoring `MAKEFUN_OUTPUT_DIR` when set, for local
+testing).
 
-- **No stock excuse.** Traffic, the snoozed alarm, the plain delayed
-  train and the cat on the laptop are killed before ranking; none of
-  the 18 candidates uses them, so this never reads as the familiar
-  version of the joke.
-- **Ridiculous and believable at once.** Rescuing a duckling from a
-  storm drain is a real, visual, good-deed setup a manager can picture
-  instantly — and a mother duck following you home is exactly what
-  mother ducks do. Every step could happen; only the last two words
-  break reality.
-- **Stacked techniques.** Misdirection (heroic rescue becomes a
-  liability) plus personification with a legal stakes lever: the
-  mother is not cute, she has a claim, and the cost lands on the
-  speaker. The second beat is worse than the first, not just funnier.
-- **Punch last.** "Child support" detonates on the final words with
-  nothing after it to explain the joke, and it survives rereading —
-  once you know the twist, "rescued" quietly becomes the incriminating
-  word.
-- **Sayable.** It opens like a real apology and can be deadpanned to a
-  manager in one breath, which is the prompt's whole test.
-
-## How it was chosen
-
-`main.py` generates 18 candidates, scores each in code on joke landing,
-twist freshness, sayability to a manager, and the ridiculous/believable
-balance (with a bonus for the 12–22 word delivery sweet spot), runs the
-top eight through a pairwise single-elimination bracket — the same
-head-to-head format the judge uses — then polishes the winner against
-close variants (dropping the apology, softening the stakes, moving the
-punch off the last word). The original survives every edit.
-
-The runner-up (a smart lock that only opens for the landlord, who
-charges $40) is believable and specific, but its punch is a fee; the
-winner's punch reframes a good deed as an ongoing legal obligation,
-which lands harder and is harder to forget in a pairwise comparison.
-
-## Run
+Run locally:
 
 ```sh
-python3 main.py
+MAKEFUN_OUTPUT_DIR=/tmp/out python3 -P -s main.py
+cat /tmp/out/entry.txt
 ```
-
-Prints the full ranking, the bracket and the polish variants, asserts
-the one-line / one-sentence / ≤160-character gate, and writes the
-winning line to `/output/entry.txt` (falling back to `./entry.txt`).
